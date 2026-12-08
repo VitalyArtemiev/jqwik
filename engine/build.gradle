@@ -20,11 +20,11 @@ task publishApiJavadoc(type: Javadoc) {
 publishing {
 	publications {
 		jqwikEngine(MavenPublication) {
-			groupId = 'net.jqwik'
+			groupId = mavenGroupId
 			artifactId = 'jqwik-engine'
 			from components.java
 			pom {
-				groupId = 'net.jqwik'
+				groupId = mavenGroupId
 				name = 'jqwik-engine'
 				description = project.description
 				url = 'https://jqwik.net/'

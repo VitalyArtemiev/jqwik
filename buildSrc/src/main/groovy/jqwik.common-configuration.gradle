@@ -11,7 +11,7 @@ repositories {
 	//maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots' }
 }
 
-group = moduleName
+group = mavenGroupId
 version = jqwikVersion
 
 tasks['publish'].dependsOn(build)
@@ -53,7 +53,23 @@ publishing {
 			*/
 
 		}
+		maven {
+			// Fork: packages are published to the GitHub Packages registry of the fork,
+			// e.g. through ./gradlew publishAllPublicationsToGitHubPackagesRepository
+			name = "GitHubPackages"
+			url = "https://maven.pkg.github.com/vitalyartemiev/jqwik"
+			credentials {
+				username = System.getenv("GITHUB_ACTOR")
+				password = System.getenv("GITHUB_TOKEN")
+			}
+		}
 	}
+}
+
+signing {
+	// Fork: GitHub Packages does not require signed artifacts,
+	// therefore signing is skipped unless a signatory is configured
+	required = false
 }
 
 java {

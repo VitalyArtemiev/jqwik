@@ -13,11 +13,11 @@ jar {
 publishing {
 	publications {
 		jqwikApi(MavenPublication) {
-			groupId = 'net.jqwik'
+			groupId = mavenGroupId
 			artifactId = 'jqwik-api'
 			from components.java
 			pom {
-				groupId = 'net.jqwik'
+				groupId = mavenGroupId
 				name = 'jqwik-api'
 				description = project.description
 				url = 'https://jqwik.net/'

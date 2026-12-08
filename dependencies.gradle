@@ -45,7 +45,9 @@ ext {
 	kotestVersion = '5.9.1'
 	jspecifyVersion = '1.0.0'
 	moduleName = 'net.jqwik'
-	jqwikVersion = '1.10.3-SNAPSHOT'
+	// Fork: the Maven group differs from upstream's net.jqwik to keep the artifacts apart
+	mavenGroupId = 'me.vital.jqwik'
+	jqwikVersion = '1.10.3-vital.1'
 	isSnapshotRelease = isSnapshotRelease(jqwikVersion)
 	showStandardStreams = showStandardStreams()
 	javaTargetVersion = javaTargetVersion()
